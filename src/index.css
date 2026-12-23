@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF6F0;
+  --color-linen: #F2EBE1;
+  --color-parchment: #FFFDFA;
+  --color-stone-line: #DED4C5;
+  --color-stone-muted: #C7BAA8;
+
+  --color-ink: #1C1817;
+  --color-ink-secondary: #4B433E;
+  --color-ink-muted: #6C6158;
+
+  --color-wine: #6E2130;
+  --color-wine-deep: #4F1520;
+  --color-wine-soft: #F6E9EC;
+  --color-brass: #B08456;
+  --color-brass-soft: #F5ECE0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm subtle editorial canvas glow */
+.hero-warm-canvas {
+  background:
+    radial-gradient(62% 54% at 86% 18%, rgba(176, 132, 86, 0.13) 0%, rgba(176, 132, 86, 0) 70%),
+    radial-gradient(50% 45% at 10% 80%, rgba(110, 33, 48, 0.08) 0%, rgba(110, 33, 48, 0) 70%),
+    #FAF6F0;
+}
+
+/* Subtle architectural grid texture for feature panels */
+.paper-grain-surface {
+  background-image: radial-gradient(rgba(110, 33, 48, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Smooth compositor-only scroll reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Rotating focus phrase animation */
+@keyframes phraseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-phrase-in {
+  animation: phraseIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft panel content swap */
+@keyframes panelSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-swap {
+  animation: panelSwap 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Continuous editorial marquee ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Interactive book cover light sheen */
+.book-cover-3d {
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.book-cover-3d:hover {
+  transform: perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(-4px);
+  box-shadow: 18px 24px 44px rgba(28, 24, 23, 0.22);
+}
+
+/* Interactive 3D book flip between front and back cover */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Elevated interactive card hover */
+.interactive-card {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(28, 24, 23, 0.065);
+}
+
+/* Ensure zero-latency readability for reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .book-cover-3d:hover,
+  .interactive-card:hover {
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
